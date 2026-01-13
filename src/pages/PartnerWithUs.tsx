@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Check, Users, DollarSign, Headphones, TrendingUp, Award, Handshake } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const PartnerWithUs = () => {
   const benefits = [
@@ -37,7 +38,7 @@ const PartnerWithUs = () => {
   ];
 
   const stats = [
-    { value: "50,000+", label: "Businesses Trust Us" },
+    { value: "5000+", label: "Businesses Trust Us" },
     { value: "1,135+", label: "5-Star Reviews" },
     { value: "30%", label: "Commission Rate" },
     { value: "24/7", label: "Partner Support" }
@@ -83,7 +84,7 @@ const PartnerWithUs = () => {
         {/* Hero Section */}
         <section className="py-20 bg-background relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-          
+
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -94,19 +95,23 @@ const PartnerWithUs = () => {
                   </span>{" "}
                   lifetime recurring commission per sale
                 </h1>
-                
+
                 <p className="text-xl text-muted-foreground mb-8">
-                  Join our partner program and grow your business with Ziya's AI-powered suite. 
+                  Join our partner program and grow your business with Ziya's AI-powered suite.
                   Get access to dedicated support, marketing resources, and exclusive benefits.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                  <Button variant="hero" size="xl">
-                    Join Now
-                  </Button>
-                  <Button variant="outline" size="xl">
-                    Get Partner Assets
-                  </Button>
+                  <Link to="/contact">
+                    <Button variant="hero" size="xl">
+                      Join Now
+                    </Button>
+                  </Link>
+                  <Link to="/contact">
+                    <Button variant="outline" size="xl">
+                      Get Partner Assets
+                    </Button>
+                  </Link>
                 </div>
 
                 {/* Stats */}
@@ -186,7 +191,7 @@ const PartnerWithUs = () => {
                 <div key={index} className="bg-white rounded-2xl p-8 shadow-elegant border border-border/50">
                   <h3 className="text-2xl font-bold text-foreground mb-4">{type.title}</h3>
                   <p className="text-muted-foreground mb-6">{type.description}</p>
-                  
+
                   <ul className="space-y-3 mb-8">
                     {type.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-start">
@@ -195,10 +200,12 @@ const PartnerWithUs = () => {
                       </li>
                     ))}
                   </ul>
-                  
-                  <Button variant={index === 1 ? "hero" : "outline"} className="w-full">
-                    Learn More
-                  </Button>
+
+                  <Link to="/contact">
+                    <Button variant={index === 1 ? "hero" : "outline"} className="w-full">
+                      Learn More
+                    </Button>
+                  </Link>
                 </div>
               ))}
             </div>
@@ -226,7 +233,7 @@ const PartnerWithUs = () => {
                   </div>
                 </div>
                 <p className="text-muted-foreground mb-4">
-                  "Partnering with Ziya has been a game-changer. We've generated over $500K in additional revenue 
+                  "Partnering with Ziya has been a game-changer. We've generated over $500K in additional revenue
                   and our clients love the AI automation solutions."
                 </p>
                 <div className="text-2xl font-bold text-primary">$500K+ Revenue Generated</div>
@@ -243,7 +250,7 @@ const PartnerWithUs = () => {
                   </div>
                 </div>
                 <p className="text-muted-foreground mb-4">
-                  "The 30% recurring commission and dedicated support team have helped us scale our 
+                  "The 30% recurring commission and dedicated support team have helped us scale our
                   consulting business beyond our expectations."
                 </p>
                 <div className="text-2xl font-bold text-primary">300% Partner Growth</div>
@@ -261,14 +268,18 @@ const PartnerWithUs = () => {
             <p className="text-xl text-muted-foreground mb-8">
               Join thousands of successful partners who are growing their businesses with our AI-powered suite
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="xl">
-                Apply Now - It's Free
-              </Button>
-              <Button variant="outline" size="xl">
-                Schedule a Partner Call
-              </Button>
+              <Link to="/contact">
+                <Button variant="hero" size="xl">
+                  Apply Now - It's Free
+                </Button>
+              </Link>
+              <Link to="/contact">
+                <Button variant="outline" size="xl">
+                  Schedule a Partner Call
+                </Button>
+              </Link>
             </div>
 
             <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8">

@@ -12,14 +12,14 @@ interface ProductCardProps {
   isComingSoon?: boolean;
 }
 
-const ProductCard = ({ 
-  title, 
-  description, 
-  features, 
-  icon, 
-  gradient, 
-  href, 
-  isComingSoon = false 
+const ProductCard = ({
+  title,
+  description,
+  features,
+  icon,
+  gradient,
+  href,
+  isComingSoon = false
 }: ProductCardProps) => {
   return (
     <div className="group bg-white rounded-2xl shadow-elegant hover:shadow-glow transition-all duration-300 hover:-translate-y-2 border border-border/50 overflow-hidden">
@@ -39,7 +39,7 @@ const ProductCard = ({
           <h3 className="text-2xl font-bold mb-2">{title}</h3>
           <p className="text-white/90 leading-relaxed">{description}</p>
         </div>
-        
+
         {/* Background Pattern */}
         <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
           <div className="w-full h-full rounded-full border-2 border-white"></div>
@@ -72,11 +72,13 @@ const ProductCard = ({
               </Button>
             </Link>
           )}
-          
+
           {!isComingSoon && (
-            <Button variant="ghost" size="sm" className="w-full">
-              Try Free Demo
-            </Button>
+            <Link to="/contact" className="w-full">
+              <Button variant="ghost" size="sm" className="w-full">
+                Try Free Demo
+              </Button>
+            </Link>
           )}
         </div>
       </div>

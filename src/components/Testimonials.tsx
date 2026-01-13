@@ -1,4 +1,5 @@
 import { Star, Quote } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Testimonials = () => {
   const testimonials = [
@@ -152,9 +153,11 @@ const Testimonials = () => {
             <p className="text-muted-foreground mb-6">
               Start your free trial today and see why thousands of businesses trust Ziya
             </p>
-            <button className="inline-flex items-center justify-center h-12 px-8 text-base font-semibold text-white primary-gradient rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300">
-              Start Free Trial - No Credit Card Required
-            </button>
+            <Link to="/contact">
+              <button className="inline-flex items-center justify-center h-12 px-8 text-base font-semibold text-white primary-gradient rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300">
+                Start Free Trial - No Credit Card Required
+              </button>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Briefcase, Users, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const CareersPage = () => {
     const jobOpenings = [
@@ -52,9 +53,11 @@ const CareersPage = () => {
                             <p className="text-gray-600 mb-1"><strong>Location:</strong> {job.location}</p>
                             <p className="text-gray-600 mb-4"><strong>Type:</strong> {job.type}</p>
                             <p className="text-gray-600 mb-4">{job.description}</p>
-                            <button className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
-                                Apply Now
-                            </button>
+                            <Link to="/contact">
+                                <button className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
+                                    Apply Now
+                                </button>
+                            </Link>
                         </div>
                     ))}
                 </div>
@@ -80,9 +83,11 @@ const CareersPage = () => {
                 <p className="mb-6 max-w-2xl mx-auto">
                     Join our team of innovators and help shape the future of AI automation with Ziya Suite.
                 </p>
-                <button className="bg-white text-purple-600 py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition">
-                    Apply Now
-                </button>
+                <Link to="/contact">
+                    <button className="bg-white text-purple-600 py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition">
+                        Apply Now
+                    </button>
+                </Link>
             </section>
         </div>
     );

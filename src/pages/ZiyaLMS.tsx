@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const ZiyaLMS: React.FC = () => {
   return (
@@ -15,13 +16,17 @@ const ZiyaLMS: React.FC = () => {
           <div className="bg-white p-6 rounded-xl shadow-sm">
             <h3 className="text-xl font-semibold mb-2">Course Builder</h3>
             <p className="text-sm text-muted-foreground mb-4">Design lessons, quizzes, and multimedia-rich content.</p>
-            <Button variant="hero">Create Course</Button>
+            <Link to="/contact">
+              <Button variant="hero">Create Course</Button>
+            </Link>
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
             <h3 className="text-xl font-semibold mb-2">Reports & Progress</h3>
             <p className="text-sm text-muted-foreground mb-4">Track learner completion, scores, and certifications.</p>
-            <Button variant="outline">View Reports</Button>
+            <Link to="/contact">
+              <Button variant="outline">View Reports</Button>
+            </Link>
           </div>
         </div>
       </div>

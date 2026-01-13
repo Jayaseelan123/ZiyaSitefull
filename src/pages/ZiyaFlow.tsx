@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import { Link } from "react-router-dom";
 import ProductHero from "@/components/ProductHero";
 import FeatureSection from "@/components/FeatureSection";
 import PricingCard from "@/components/PricingCard";
@@ -103,7 +104,7 @@ const ZiyaFlow = () => {
       ],
       notIncluded: ["Advanced AI features", "Custom integrations", "Priority support"],
       ctaText: "Start Free Trial",
-      ctaVariant: "outline"
+      ctaVariant: "outline" as const
     },
     {
       name: "Professional",
@@ -122,7 +123,7 @@ const ZiyaFlow = () => {
       ],
       isPopular: true,
       ctaText: "Start Free Trial",
-      ctaVariant: "hero"
+      ctaVariant: "hero" as const
     },
     {
       name: "Enterprise",
@@ -140,7 +141,7 @@ const ZiyaFlow = () => {
         "On-premise deployment"
       ],
       ctaText: "Contact Sales",
-      ctaVariant: "outline"
+      ctaVariant: "outline" as const
     }
   ];
 
@@ -214,12 +215,16 @@ const ZiyaFlow = () => {
               Join thousands of companies saving 40+ hours per week with Ziya Flow
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300">
-                Start Free 14-Day Trial
-              </button>
-              <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-medium text-blue-600 bg-white border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all duration-300">
-                Watch Demo Video
-              </button>
+              <Link to="/contact">
+                <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300">
+                  Start Free 14-Day Trial
+                </button>
+              </Link>
+              <Link to="/contact">
+                <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-medium text-blue-600 bg-white border-2 border-blue-600 rounded-lg hover:bg-blue-50 transition-all duration-300">
+                  Watch Demo Video
+                </button>
+              </Link>
             </div>
           </div>
         </div>

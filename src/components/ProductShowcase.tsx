@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Workflow, MessageCircle, Mic, FileText, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const ProductShowcase = () => {
   const [activeTab, setActiveTab] = useState("Marketing");
@@ -47,6 +48,7 @@ const ProductShowcase = () => {
         icon: <Users className="h-8 w-8 text-cyan-600" />,
         textcolor: "text-cyan-600",
         bordercolor: "border-cyan-600",
+        href: "/ziya-CRMS",
       },
       {
         name: "Chat",
@@ -55,6 +57,7 @@ const ProductShowcase = () => {
         icon: <MessageCircle className="h-8 w-8 text-blue-600" />,
         textcolor: "text-blue-600",
         bordercolor: "border-blue-600",
+        href: "/ziya-chat",
       },
       {
         name: "Voice",
@@ -63,6 +66,7 @@ const ProductShowcase = () => {
         icon: <Mic className="h-8 w-8 text-violet-600" />,
         textcolor: "text-violet-600",
         bordercolor: "border-violet-600",
+        href: "/ziya-voice",
       },
     ],
     Sales: [
@@ -73,6 +77,7 @@ const ProductShowcase = () => {
         icon: <MessageCircle className="h-8 w-8 text-blue-600" />,
         textcolor: "text-blue-600",
         bordercolor: "border-blue-600",
+        href: "/ziya-chat",
       },
       {
         name: "Flow",
@@ -81,6 +86,7 @@ const ProductShowcase = () => {
         icon: <Workflow className="h-8 w-8 text-green-600" />,
         textcolor: "text-green-600",
         bordercolor: "border-green-600",
+        href: "/ziya-flow",
       },
       {
         name: "Voice",
@@ -88,6 +94,7 @@ const ProductShowcase = () => {
         icon: <Mic className="h-8 w-8 text-violet-600" />,
         textcolor: "text-violet-600",
         bordercolor: "border-violet-600",
+        href: "/ziya-voice",
       },
       // {
       //   name: "Forms",
@@ -113,6 +120,7 @@ const ProductShowcase = () => {
         icon: <Mic className="h-8 w-8 text-violet-600" />,
         textcolor: "text-violet-600",
         bordercolor: "border-violet-600",
+        href: "/ziya-voice",
       },
       {
         name: "Chat",
@@ -121,6 +129,7 @@ const ProductShowcase = () => {
         icon: <MessageCircle className="h-8 w-8 text-blue-600" />,
         textcolor: "text-blue-600",
         bordercolor: "border-blue-600",
+        href: "/ziya-chat",
       },
       {
         name: "Forms",
@@ -129,6 +138,7 @@ const ProductShowcase = () => {
         icon: <FileText className="h-8 w-8 text-orange-600" />,
         textcolor: "text-orange-600",
         bordercolor: "border-orange-600",
+        href: "/ziya-forms",
       },
       // {
       //   name: "CRMS",
@@ -186,9 +196,9 @@ const ProductShowcase = () => {
               </p>
 
               {/* CTA */}
-              <button className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors">
+              <Link to={(product as any).href} className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors">
                 Learn More <ArrowRight className="h-4 w-4 ml-1" />
-              </button>
+              </Link>
             </div>
           ))}
         </div>

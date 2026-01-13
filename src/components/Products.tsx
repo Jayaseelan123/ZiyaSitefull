@@ -1,5 +1,6 @@
 import ProductCard from "./ProductCard";
 import { MessageSquare, Workflow, Mic } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Products = () => {
   const products = [
@@ -173,13 +174,18 @@ const Products = () => {
                 Join thousands of companies already using Ziya to automate, engage, and grow.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button className="inline-flex items-center justify-center h-12 px-8 text-base font-semibold text-white primary-gradient rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300">
-                  { }
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center h-12 px-8 text-base font-semibold text-white primary-gradient rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300"
+                >
                   Start Free Trial
-                </button>
-                <button className="inline-flex items-center justify-center h-12 px-8 text-base font-medium text-primary bg-background border border-primary/20 rounded-lg hover:bg-primary/5 hover:border-primary/40 transition-all duration-300">
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center h-12 px-8 text-base font-medium text-primary bg-background border border-primary/20 rounded-lg hover:bg-primary/5 hover:border-primary/40 transition-all duration-300"
+                >
                   Schedule Demo
-                </button>
+                </Link>
               </div>
             </div>
           </div>

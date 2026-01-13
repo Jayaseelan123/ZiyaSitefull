@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { CheckCircle, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface PricingPlan {
   name: string;
@@ -11,6 +12,7 @@ interface PricingPlan {
   isPopular?: boolean;
   ctaText: string;
   ctaVariant?: "default" | "hero" | "outline";
+  ctaLink?: string;
 }
 
 interface PricingCardProps {
@@ -36,13 +38,12 @@ const PricingCard = ({ plans, title, subtitle }: PricingCardProps) => {
         {/* Pricing Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {plans.map((plan, index) => (
-            <div 
+            <div
               key={index}
-              className={`relative bg-white rounded-2xl p-8 border-2 transition-all duration-300 hover:-translate-y-2 ${
-                plan.isPopular 
-                  ? 'border-primary shadow-glow scale-105' 
-                  : 'border-border/50 shadow-elegant hover:shadow-glow'
-              }`}
+              className={`relative bg-white rounded-2xl p-8 border-2 transition-all duration-300 hover:-translate-y-2 ${plan.isPopular
+                ? 'border-primary shadow-glow scale-105'
+                : 'border-border/50 shadow-elegant hover:shadow-glow'
+                }`}
             >
               {/* Popular Badge */}
               {plan.isPopular && (
@@ -61,7 +62,7 @@ const PricingCard = ({ plans, title, subtitle }: PricingCardProps) => {
                 <p className="text-muted-foreground mb-6">
                   {plan.description}
                 </p>
-                
+
                 {/* Price */}
                 <div className="mb-6">
                   <span className="text-4xl md:text-5xl font-bold text-foreground">
@@ -73,13 +74,15 @@ const PricingCard = ({ plans, title, subtitle }: PricingCardProps) => {
                 </div>
 
                 {/* CTA Button */}
-                <Button 
-                  variant={plan.ctaVariant || (plan.isPopular ? "hero" : "outline")} 
-                  size="lg" 
-                  className="w-full"
-                >
-                  {plan.ctaText}
-                </Button>
+                <Link to={plan.ctaLink || "/contact"}>
+                  <Button
+                    variant={plan.ctaVariant || (plan.isPopular ? "hero" : "outline")}
+                    size="lg"
+                    className="w-full"
+                  >
+                    {plan.ctaText}
+                  </Button>
+                </Link>
               </div>
 
               {/* Features */}
@@ -92,7 +95,7 @@ const PricingCard = ({ plans, title, subtitle }: PricingCardProps) => {
                     </span>
                   </div>
                 ))}
-                
+
                 {/* Not Included Features */}
                 {plan.notIncluded && plan.notIncluded.map((feature, featureIndex) => (
                   <div key={`not-${featureIndex}`} className="flex items-start space-x-3 opacity-50">

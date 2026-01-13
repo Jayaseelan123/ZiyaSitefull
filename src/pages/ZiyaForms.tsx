@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import { Link } from "react-router-dom";
 import ProductHero from "@/components/ProductHero";
 import FeatureSection from "@/components/FeatureSection";
 import PricingCard from "@/components/PricingCard";
@@ -195,9 +196,11 @@ const ZiyaForms = () => {
             </div>
           </div>
 
-          <button className="h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg shadow-glow hover:scale-105 transition-all">
-            Create Your First Form
-          </button>
+          <Link to="/contact">
+            <button className="h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg shadow-glow hover:scale-105 transition-all">
+              Create Your First Form
+            </button>
+          </Link>
         </div>
       </section>
 

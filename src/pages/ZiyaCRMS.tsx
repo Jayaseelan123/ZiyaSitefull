@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import { Link } from "react-router-dom";
 import ProductHero from "@/components/ProductHero";
 import FeatureSection from "@/components/FeatureSection";
 import PricingCard from "@/components/PricingCard";
@@ -201,9 +202,11 @@ const ZiyaCRMS = () => {
             </div>
           </div>
 
-          <button className="h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-green-500 to-teal-600 rounded-lg hover:scale-105 transition-all">
-            Try Ziya CRMS Free
-          </button>
+          <Link to="/contact">
+            <button className="h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-green-500 to-teal-600 rounded-lg hover:scale-105 transition-all">
+              Try Ziya CRMS Free
+            </button>
+          </Link>
         </div>
       </section>
 

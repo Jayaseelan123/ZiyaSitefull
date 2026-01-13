@@ -1,6 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import logo from "@/assets/ziyasuite-logo.png";
-import { Description } from "@radix-ui/react-toast";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -41,7 +41,7 @@ const Footer = () => {
           <div className="space-y-3">
             <div className="flex items-center space-x-3">
               <Mail className="h-5 w-5 text-sky-400" />
-              <span className="text-gray-200">info@aspirentech.com</span>
+              <span className="text-gray-200">aspirentech@gmail.com</span>
             </div>
             <div className="flex items-center space-x-3">
               <Phone className="h-5 w-5 text-sky-400" />
@@ -56,10 +56,10 @@ const Footer = () => {
           <ul className="space-y-4">
             {products.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-gray-200 hover:text-white transition-colors block">
+                <Link to={item.href} className="text-gray-200 hover:text-white transition-colors block">
                   <div className="font-medium">{item.name}</div>
                   <div className="text-sm text-gray-300">{item.description}</div>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -71,9 +71,9 @@ const Footer = () => {
           <ul className="space-y-3">
             {company.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-gray-200 hover:text-white transition-colors">
+                <Link to={item.href} className="text-gray-200 hover:text-white transition-colors">
                   {item.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -85,9 +85,9 @@ const Footer = () => {
           <ul className="space-y-3">
             {support.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-gray-200 hover:text-white transition-colors">
+                <Link to={item.href} className="text-gray-200 hover:text-white transition-colors">
                   {item.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -102,7 +102,7 @@ const Footer = () => {
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-white">Twitter</a>
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-white">LinkedIn</a>
             <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-white">GitHub</a>
-            <a href="https://discord.com" target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-white">Discord</a>
+            {/* <a href="https://discord.com" target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-white">Discord</a> */}
           </div>
         </div>
       </div>

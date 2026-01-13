@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, CheckCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface ProductHeroProps {
   title: string;
@@ -82,17 +83,21 @@ const ProductHero = ({
                   </Button>
                 </a>
               ) : (
-                <Button variant="hero" size="xl" className="group">
-                  {ctaPrimary}
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link to="/contact">
+                  <Button variant="hero" size="xl" className="group">
+                    {ctaPrimary}
+                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               )}
 
               {showSecondary && (
-                <Button variant="outline" size="xl" className="group">
-                  <Play className="mr-2 h-5 w-5" />
-                  {ctaSecondary}
-                </Button>
+                <Link to="/contact">
+                  <Button variant="outline" size="xl" className="group">
+                    <Play className="mr-2 h-5 w-5" />
+                    {ctaSecondary}
+                  </Button>
+                </Link>
               )}
             </div>
 

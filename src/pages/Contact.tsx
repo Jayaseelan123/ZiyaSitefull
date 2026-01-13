@@ -3,8 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin, MessageCircle, Users, Clock } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Message Sent!",
+      description: "We've received your message and will get back to you soon.",
+    });
+  };
+
   return (
     <div className="min-h-screen">
       <Navigation />
@@ -36,7 +47,11 @@ const Contact = () => {
                 <p className="text-muted-foreground mb-6">
                   Get instant help from our support team. Available 24/7 for all your questions.
                 </p>
-                <Button variant="hero" className="w-full">
+                <Button
+                  variant="hero"
+                  className="w-full"
+                  onClick={() => toast({ title: "Live Chat", description: "Connecting you to an agent..." })}
+                >
                   Start Chat
                 </Button>
               </div>
@@ -49,9 +64,11 @@ const Contact = () => {
                 <p className="text-muted-foreground mb-6">
                   Send us an email and we'll respond within 2 hours during business hours.
                 </p>
-                <Button variant="outline" className="w-full">
-                  support@ziya.ai
-                </Button>
+                <a href="mailto:aspirentech@gmail.com" className="w-full">
+                  <Button variant="outline" className="w-full">
+                    aspirentech@gmail.com
+                  </Button>
+                </a>
               </div>
 
               <div className="bg-white rounded-2xl p-8 text-center shadow-elegant">
@@ -62,9 +79,11 @@ const Contact = () => {
                 <p className="text-muted-foreground mb-6">
                   Talk to our experts directly. Available Monday to Friday, 9 AM - 6 PM EST.
                 </p>
-                <Button variant="outline" className="w-full">
-                  +91 9750 35 9750
-                </Button>
+                <a href="tel:+919750359750" className="w-full">
+                  <Button variant="outline" className="w-full">
+                    +91 9750 35 9750
+                  </Button>
+                </a>
               </div>
             </div>
           </div>
@@ -81,19 +100,19 @@ const Contact = () => {
                   Fill out the form below and we'll get back to you within 24 hours.
                 </p>
 
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
                         First Name *
                       </label>
-                      <Input placeholder="John" />
+                      <Input placeholder="John" required />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
                         Last Name *
                       </label>
-                      <Input placeholder="Doe" />
+                      <Input placeholder="Doe" required />
                     </div>
                   </div>
 
@@ -101,7 +120,7 @@ const Contact = () => {
                     <label className="block text-sm font-medium text-foreground mb-2">
                       Email Address *
                     </label>
-                    <Input type="email" placeholder="john@company.com" />
+                    <Input type="email" placeholder="john@company.com" required />
                   </div>
 
                   <div>
@@ -115,14 +134,14 @@ const Contact = () => {
                     <label className="block text-sm font-medium text-foreground mb-2">
                       Phone Number
                     </label>
-                    <Input type="tel" placeholder="+1 (555) 123-4567" />
+                    <Input type="tel" placeholder="+91 9750 35 9750" />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">
                       Subject *
                     </label>
-                    <Input placeholder="How can we help you?" />
+                    <Input placeholder="How can we help you?" required />
                   </div>
 
                   <div>
@@ -132,12 +151,13 @@ const Contact = () => {
                     <Textarea
                       placeholder="Tell us about your project, questions, or how we can help..."
                       rows={5}
+                      required
                     />
                   </div>
 
                   <div>
                     <label className="flex items-start space-x-3">
-                      <input type="checkbox" className="mt-1" />
+                      <input type="checkbox" className="mt-1" required />
                       <span className="text-sm text-muted-foreground">
                         I agree to receive communications from Ziya about products, services, and events.
                         I can unsubscribe at any time.
@@ -145,7 +165,7 @@ const Contact = () => {
                     </label>
                   </div>
 
-                  <Button variant="hero" size="lg" className="w-full">
+                  <Button type="submit" variant="hero" size="lg" className="w-full">
                     Send Message
                   </Button>
                 </form>

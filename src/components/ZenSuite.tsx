@@ -1,5 +1,6 @@
 import { MessageCircle, Workflow, Mic, FileText, Users, BookOpen } from "lucide-react";
 import ziyaSuiteAiLogo from "@/assets/ziyasuite-ai-logo.png";
+import { Link } from "react-router-dom";
 
 const ZenSuite = () => {
   const products = [
@@ -50,9 +51,11 @@ const ZenSuite = () => {
               ZiyaSuite brings together Chat, Flow, Voice, Forms, CRMS, and LMS into one professional SaaS platform. Automate marketing,
               streamline operations, manage customer relationships, and deliver natural voice experiences—seamlessly.
             </p>
-            <button className="inline-flex items-center justify-center h-14 px-8 text-lg font-semibold text-white primary-gradient rounded-lg hover:scale-105 transition-bounce shadow-glow">
-              Try ZiyaSuite FREE
-            </button>
+            <Link to="/contact">
+              <button className="inline-flex items-center justify-center h-14 px-8 text-lg font-semibold text-white primary-gradient rounded-lg hover:scale-105 transition-bounce shadow-glow">
+                Try ZiyaSuite FREE
+              </button>
+            </Link>
           </div>
 
           <div className="grid grid-cols-3 gap-6">

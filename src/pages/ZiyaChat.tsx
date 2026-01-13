@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import { Link } from "react-router-dom";
 import ProductHero from "@/components/ProductHero";
 import FeatureSection from "@/components/FeatureSection";
 import PricingCard from "@/components/PricingCard";
@@ -183,12 +184,16 @@ const ZiyaChat = () => {
           </div>
 
           <div className="text-center">
-            <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300 mr-4">
-              Start Free 14-Day Trial
-            </button>
-            <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-medium text-green-600 bg-white border-2 border-green-600 rounded-lg hover:bg-green-50 transition-all duration-300">
-              Schedule Live Demo
-            </button>
+            <Link to="/contact">
+              <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-semibold text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg shadow-glow hover:shadow-elegant hover:scale-105 transition-all duration-300 mr-4">
+                Start Free 14-Day Trial
+              </button>
+            </Link>
+            <Link to="/contact">
+              <button className="inline-flex items-center justify-center h-14 px-10 text-lg font-medium text-green-600 bg-white border-2 border-green-600 rounded-lg hover:bg-green-50 transition-all duration-300">
+                Schedule Live Demo
+              </button>
+            </Link>
           </div>
         </div>
       </section>

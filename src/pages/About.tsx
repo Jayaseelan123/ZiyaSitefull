@@ -1,5 +1,6 @@
 import React from "react";
 import { MessageCircle, Workflow, Mic } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const AboutPage = () => {
     const products = [
@@ -9,6 +10,7 @@ const AboutPage = () => {
                 "An AI-powered chat assistant that helps you automate responses, improve engagement, and provide 24/7 support.",
             icon: <MessageCircle className="h-10 w-10 text-blue-600" />,
             color: "bg-blue-50",
+            href: "/ziya-chat"
         },
         {
             name: "Ziya Flow",
@@ -16,6 +18,7 @@ const AboutPage = () => {
                 "Create automated workflows for your business processes, integrate apps, and streamline repetitive tasks effortlessly.",
             icon: <Workflow className="h-10 w-10 text-green-600" />,
             color: "bg-green-50",
+            href: "/ziya-flow"
         },
         {
             name: "Ziya Voice",
@@ -23,6 +26,7 @@ const AboutPage = () => {
                 "Voice-enabled AI assistant that transcribes, responds, and interacts naturally with your audience in real time.",
             icon: <Mic className="h-10 w-10 text-purple-600" />,
             color: "bg-purple-50",
+            href: "/ziya-voice"
         },
     ];
 
@@ -50,9 +54,11 @@ const AboutPage = () => {
                             </div>
                             <h3 className="text-xl font-semibold mb-2 text-gray-800">{product.name}</h3>
                             <p className="text-gray-600">{product.description}</p>
-                            <button className="mt-4 w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
-                                Learn More
-                            </button>
+                            <Link to={product.href}>
+                                <button className="mt-4 w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">
+                                    Learn More
+                                </button>
+                            </Link>
                         </div>
                     ))}
                 </div>
